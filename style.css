@@ -1,0 +1,242 @@
+/* -------------------------------------------------------------
+   스타일 가이드 및 디자인 시스템 (CSS 변수 정의)
+   ------------------------------------------------------------- */
+:root {
+  /* 배경색: 포근하고 감성적인 크림/베이지 계열 */
+  --bg-color: #faf6ee;
+  
+  /* 카드 배경색: 순백색으로 본문의 가독성을 높임 */
+  --card-bg: #ffffff;
+  
+  /* 주황색 포인트 컬러 (귤을 연상시키는 생동감 있는 색상) */
+  --orange-primary: #ff8929;   /* 기본 귤색 */
+  --orange-light: #ffb067;     /* 밝은 하이라이트 귤색 */
+  --orange-dark: #d66405;      /* 귤 그림자 및 강조용 어두운 색 */
+  
+  /* 귤 나뭇잎 초록색 */
+  --leaf-green: #5a9e32;
+  
+  /* 글자 색상 */
+  --text-dark: #3e322b;        /* 본문 글자색: 따뜻한 느낌의 짙은 브라운 */
+  --text-muted: #8c7d75;       /* 설명/저작권 글자색: 부드러운 브라운 그레이 */
+  
+  /* 애니메이션 시간 */
+  --transition-speed: 0.4s;
+}
+
+/* -------------------------------------------------------------
+   기본 스타일 초기화
+   ------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* 패딩과 테두리를 너비에 포함하여 크기 계산을 직관적으로 만듦 */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  /* 기본 폰트로 'Gowun Batang' (고운 바탕) 서체 적용, 보조로 serif 사용 */
+  font-family: 'Gowun Batang', 'Nanum Myeongjo', serif;
+  line-height: 1.8;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden; /* 가로 스크롤 방지 */
+}
+
+/* -------------------------------------------------------------
+   레이아웃 컨테이너 (Wrapper)
+   ------------------------------------------------------------- */
+.wrapper {
+  width: 100%;
+  max-width: 600px; /* PC 해상도에서도 과도하게 넓어지지 않도록 제한 */
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center; /* 카드와 헤더를 화면 중앙에 정렬 */
+}
+
+/* -------------------------------------------------------------
+   헤더 및 CSS로 그린 귤 일러스트
+   ------------------------------------------------------------- */
+.header {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeInDown 1.2s ease-out; /* 위에서 아래로 부드럽게 나타나는 애니메이션 */
+}
+
+/* 귤 이모지 장식 스타일링 */
+.tangerine-deco {
+  font-size: 3.5rem; /* 이모지 크기 설정 */
+  line-height: 1;
+  user-select: none; /* 이모지 선택(드래그) 방지 */
+}
+
+/* -------------------------------------------------------------
+   본문 콘텐츠 (시 카드)
+   ------------------------------------------------------------- */
+.main-content {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1; /* 가용한 세로 공간을 채워 위아래 여백을 대칭으로 유지 */
+}
+
+/* 감성적인 시 카드 디자인 */
+.poem-card {
+  background-color: var(--card-bg);
+  width: 100%;
+  padding: 50px 40px;
+  border-radius: 24px; /* 모서리를 부드럽고 둥글게 처리 */
+  /* 부드러우면서 은은한 그림자 효과 적용 */
+  box-shadow: 0 15px 35px rgba(62, 50, 43, 0.05),
+              0 5px 15px rgba(214, 100, 5, 0.03);
+  text-align: center;
+  /* 부드럽게 솟아오르는 페이드인 애니메이션 */
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 카드 내 상단 영역 (제목, 작가) */
+.poem-card-header {
+  margin-bottom: 35px;
+}
+
+/* 시 제목 */
+.poem-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--orange-dark); /* 귤 테마의 짙은 주황색 */
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+/* 시 작가 */
+.poem-author {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  letter-spacing: 2px; /* 이름 글자 간격을 약간 벌려 정돈된 느낌 부여 */
+  margin-left: 2px; /* 간격 맞춤 */
+}
+
+/* 제목과 본문을 구분하는 절취선 */
+.divider {
+  width: 40px;
+  height: 2px;
+  background-color: var(--orange-light);
+  margin: 20px auto 0;
+  border-radius: 1px;
+}
+
+/* 시 본문 영역 */
+.poem-body {
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  line-height: 2.2; /* 시 구절 간 간격을 넉넉히 주어 가독성 극대화 */
+}
+
+/* 시의 연(Paragraph) 단위 여백 조절 */
+.poem-body p {
+  margin-bottom: 35px;
+}
+
+/* 본문의 마지막 연은 마진 제거 */
+.poem-body p:last-child {
+  margin-bottom: 0;
+  font-weight: 700; /* 시의 마지막 '귤 한 개가 방보다 크다' 강조 */
+  color: var(--orange-dark);
+}
+
+/* 푸터 영역 제거됨 */
+
+/* -------------------------------------------------------------
+   애니메이션 정의 (@keyframes)
+   ------------------------------------------------------------- */
+
+/* 아래에서 위로 서서히 올라오며 나타나는 애니메이션 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 위에서 아래로 서서히 내려오며 나타나는 애니메이션 (귤 이모지용) */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -------------------------------------------------------------
+   반응형 미디어 쿼리 (Responsive Media Queries)
+   ------------------------------------------------------------- */
+
+/* 태블릿 환경 (화면 가로 폭 768px 이하) */
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 30px 15px;
+  }
+  
+  .poem-card {
+    padding: 40px 30px; /* 카드 여백 소폭 감소 */
+    border-radius: 20px;
+  }
+  
+  .poem-title {
+    font-size: 1.8rem;
+  }
+  
+  .poem-body {
+    font-size: 1.15rem;
+    line-height: 2.0;
+  }
+}
+
+/* 모바일 환경 (화면 가로 폭 480px 이하) */
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 20px 10px;
+  }
+  
+  .tangerine-deco {
+    font-size: 3rem; /* 모바일 환경에서 이모지 크기 조절 */
+  }
+
+  .poem-card {
+    padding: 35px 20px; /* 가로 여백을 줄여 작은 화면에서도 본문 영역 확보 */
+    border-radius: 16px;
+  }
+  
+  .poem-title {
+    font-size: 1.5rem;
+  }
+  
+  .poem-author {
+    font-size: 0.95rem;
+  }
+  
+  .poem-body {
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+  
+  .poem-body p {
+    margin-bottom: 25px; /* 단락 간의 간격 축소 */
+  }
+}
